@@ -6,8 +6,8 @@
   const LANG = window.EKM_CONFIG.slovarLang || 'el', SL = Slovar.yazyk(LANG);
   const Y = { el: { re: /^el(-|_|$)/i, rod: 'греческий', srv: 'Azure' }, en: { re: /^en(-|_|$)/i, rod: 'английский', srv: 'Google' } }[LANG];
   $('app').classList.remove('hidden');
-  /* #<лемма> — статья, #<лемма>/tab — её таблицы спряжения или склонения, #<лемма>/etym — её происхождение, #<лемма>/pis — «Как пишется» */
-  const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return [null, null]; const m = h.match(/\/(tab|etym|hist|pis)$/); return m ? [h.slice(0, -m[0].length), m[1]] : [h, null]; };
+  /* #<лемма> — статья, #<лемма>/tab — её таблицы спряжения или склонения, #<лемма>/etym — её происхождение, #<лемма>/pis — «Как пишется», #<лемма>/skl — «Склонение» */
+  const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h) return [null, null]; const m = h.match(/\/(tab|etym|hist|pis|skl)$/); return m ? [h.slice(0, -m[0].length), m[1]] : [h, null]; };
   const api = SL.mount($('slv'), {
     aside: $('setOpen'),
     dve: true,  /* от 1000 px — две панели: список слева, статья справа (27.11.2026) */
