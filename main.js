@@ -44,6 +44,13 @@
     $('slvN').textContent = SL.opisanie(); $('slvN').classList.toggle('hidden', !$('slvN').textContent);
     $('who').textContent = EK.email || 'Войти с Google'; $('who').classList.toggle('vhod', !EK.email);
   }
+  $('akk').onclick = () => { const on = $('akkBox').classList.toggle('hidden'); $('akk').setAttribute('aria-expanded', String(!on)); };
+  /* «Обновить» — проверить новую оболочку и перезапустить страницу */
+  $('obnov').onclick = async () => {
+    $('obnov').disabled = true;
+    try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {}
+    location.reload();
+  };
   $('setTheme').onclick = () => {
     const t = tema() === 'dark' ? 'light' : 'dark';
     set('slovar-theme', t); document.documentElement.dataset.theme = t;
