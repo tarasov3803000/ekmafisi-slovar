@@ -19,6 +19,20 @@
     }
   });
   addEventListener('popstate', () => api.show(...fromHash()));
+  /* ⌘← / ⌘→ и ⌘[ / ⌘] на Маке, Alt+← / Alt+→ на Windows и Linux — назад и вперёд, как в Chrome и в Экмафиси (Ваше слово 12.12.2026):
+     в установленном окне приложения ⌘← браузер сам не ведёт. В поле с текстом стрелки — курсору; открыто ссылкой прямо на статью — к списку */
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.shiftKey || e.ctrlKey || (MAC ? (!e.metaKey || e.altKey) : (!e.altKey || e.metaKey))) return;
+    const arrow = e.key === 'ArrowLeft' || e.key === 'ArrowRight', dir = e.key === 'ArrowLeft' || e.code === 'BracketLeft' ? -1 : e.key === 'ArrowRight' || e.code === 'BracketRight' ? 1 : 0;
+    if (!dir || (!MAC && !arrow)) return;
+    const f = document.activeElement;
+    if (arrow && f && (f.isContentEditable || (/^(INPUT|TEXTAREA)$/.test(f.tagName) && f.value))) return;
+    e.preventDefault();
+    if (dir > 0) history.forward();
+    else if (history.state && history.state.d) history.back();
+    else if (location.hash) { history.replaceState(null, '', location.pathname + location.search); api.show(null); }
+  });
   api.show(...fromHash());
   /* поле поиска само фокус не берёт (27.11.2026): открытие и возврат в приложение — без клавиатуры; нажал на поле — она */
 
