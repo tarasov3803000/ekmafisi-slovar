@@ -13,6 +13,7 @@
     aside: $('setOpen'),
     dve: true,  /* от 1000 px — две панели: список слева, статья справа (27.11.2026) */
     onPick(l, m) { history.pushState({ d: ((history.state && history.state.d) || 0) + 1 }, '', '#' + encodeURIComponent(l) + (m ? '/' + m : '')); api.show(l, m); },
+    onSpisok() { history.pushState({ d: ((history.state && history.state.d) || 0) + 1 }, '', location.pathname + location.search); },  /* печатают поверх статьи — список новым шагом */
     onBack() {
       if (history.state && history.state.d) history.back();
       else { history.replaceState(null, '', location.pathname + location.search); api.show(null); }  /* открыто ссылкой прямо на статью */
