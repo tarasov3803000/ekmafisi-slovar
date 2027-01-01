@@ -75,7 +75,13 @@
   $('setSkor').oninput = e => { set('slovar-skorost', e.target.value); paint(); };
   /* почта — нажатие: выход после одного вопроса; не вошёл — на её месте «Войти с Google» */
   $('who').onclick = () => {
-    if (!EK.email) { const b = $('loginBtn'); if (b) b.click(); return; }
+    if (!EK.email) {
+      const google = () => { const b = $('loginBtn'); if (b) b.click(); };
+      if (!EK.vhodIos) return google();
+      /* значок на айфоне: в буфере вход, скопированный в Экмафиси, — войти им, иначе через Google */
+      navigator.clipboard.readText().then(t => EK.vhodKlyuch(t)).catch(google);
+      return;
+    }
     if (confirm(`Выйти из аккаунта ${EK.email}?`)) EK.signOut();
   };
 })();
